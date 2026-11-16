@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { COPY } from "@/lib/content";
-import { MailContactCard } from "./MailContactCard";
+import { ConnectCTA } from "./ConnectCTA";
 import { StudyMobileDoc } from "./mobile/StudyMobile";
 
 /**
@@ -497,8 +497,10 @@ export function ArkivaCaseStudy({ open, onClose }: { open: boolean; onClose: () 
         {
           tone: "black",
           blocks: [
-            { kind: "heading", text: "LET’S CONNECT", size: "xl" },
-            { kind: "custom", render: <MailContactCard /> },
+            {
+              kind: "custom",
+              render: <ConnectCTA fontSize={46} lineHeight={1.05} className="font-semibold" />,
+            },
           ],
         },
       ]}
@@ -992,13 +994,7 @@ export function ArkivaCaseStudy({ open, onClose }: { open: boolean; onClose: () 
               style={{ left: pConn, width: connW, gap: 42 }}
               aria-label="Let's connect"
             >
-              <h2
-                className="whitespace-nowrap text-center font-display leading-[1.04] text-cream"
-                style={{ fontSize: Math.min(230, (connW - 200) / 5.5) }}
-              >
-                LET’S CONNECT
-              </h2>
-              <MailContactCard />
+              <ConnectCTA fontSize={Math.min(230, (connW - 200) / 5.5)} lineHeight={1.04} />
             </section>
           </div>
         </div>

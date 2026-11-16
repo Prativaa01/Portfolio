@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { COPY } from "@/lib/content";
 import { useStudy } from "./StudyContext";
-import { MailContactCard } from "./MailContactCard";
+import { ConnectCTA } from "./ConnectCTA";
 import { StudyMobileDoc } from "./mobile/StudyMobile";
 
 /**
@@ -499,8 +499,10 @@ export function AevaCaseStudy({ open, onClose }: { open: boolean; onClose: () =>
         {
           tone: "black",
           blocks: [
-            { kind: "heading", text: "LET’S CONNECT", size: "xl" },
-            { kind: "custom", render: <MailContactCard /> },
+            {
+              kind: "custom",
+              render: <ConnectCTA fontSize={46} lineHeight={1.05} className="font-semibold" />,
+            },
           ],
         },
       ]}
@@ -1032,13 +1034,7 @@ export function AevaCaseStudy({ open, onClose }: { open: boolean; onClose: () =>
               }}
               aria-label="Let's connect"
             >
-              <h2
-                className="whitespace-nowrap text-center font-display leading-[1.06] text-cream"
-                style={{ fontSize: Math.min(connFont, 140) }}
-              >
-                LET’S CONNECT
-              </h2>
-              <MailContactCard />
+              <ConnectCTA fontSize={Math.min(connFont, 140)} />
             </section>
           </div>
         </div>
