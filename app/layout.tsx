@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Cormorant_Garamond, Outfit, Roboto_Condensed, Ruda } from "next/font/google";
 import { StudyProvider } from "@/components/StudyContext";
 import { ContactModalProvider } from "@/components/ContactModal";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ContactModalProvider>{children}</ContactModalProvider>
         </StudyProvider>
       </body>
+      <GoogleAnalytics gaId="G-1RQ3VEG354" />
     </html>
   );
 }
